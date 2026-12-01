@@ -1,0 +1,27 @@
+# Boatrace Open API Archive
+
+> ボートレース（競艇）全 24 場の出走表・直前情報・結果・払戻の過去分を、1 日 1 ファイルの JSON と年ごとの zip で配信する非公式 API です。[Boatrace Open API](https://boatraceopenapi.github.io/api/llms.txt) の JSON をそのままコピーしたもので、中身は同じです。GitHub Pages 上の静的ファイルと GitHub Releases の zip で、認証は不要です。オッズは含みません。
+
+このファイルは、AI エージェントが本 API から過去のデータを取り込むときのための要約です。JSON の扱い方は Boatrace Open API と同じなので、[Boatrace Open API の llms.txt](https://boatraceopenapi.github.io/api/llms.txt) も読んでください。
+
+## 取得方法
+
+- 日別: `https://boatraceopenapi.github.io/api-archive/v1/YYYY/YYYYMMDD.json`（日付は JST。当年と前 6 年の、先月末までの日）
+- 年ごとの zip: `https://github.com/boatraceopenapi/api-archive/releases/download/v1-YYYY/v1-YYYY.zip`（前年までの各年。2020-01-01 以降）。中身は `YYYY/YYYYMMDD.json` です。
+- 前年の01月01日以降の日別は、Boatrace Open API（`https://boatraceopenapi.github.io/api/v1/YYYY/YYYYMMDD.json`）にもあります。先月末より後の日は、Boatrace Open API にだけあります。
+- データがない日付は HTTP 404 を返します。
+- 過去分を一括で取り込むときは、前年までの分は年ごとの zip を使ってください。日別のファイルは、1 日ずつ順番に取得し、間隔を空けてください。取得したファイルはローカルに保存し、同じ日付を何度も取りに行かないでください。
+
+## 必ず守ること
+
+- JSON は Boatrace Open API と同じです。コード値・中止レース・時点（リーク）などの注意は、[Boatrace Open API の llms.txt](https://boatraceopenapi.github.io/api/llms.txt) の「必ず守ること」に従ってください。
+
+## ドキュメント
+
+- [スキーマ](https://boatraceopenapi.github.io/api/v1/schema.md): JSON の構造と全フィールドの説明、データの注意点
+- [コード表](https://boatraceopenapi.github.io/api/v1/codes.md): レース場・グレード・級別・着順・決まり手などの番号と意味
+
+## その他
+
+- [README](https://github.com/boatraceopenapi/api-archive/blob/gh-pages/README.md): 注意事項・対応期間・ライセンス（ソースコードは MIT、配信データは対象外）
+- 非公式のデータで、正確性は保証されていません。公式の情報は BOAT RACE 公式サイトで確認してください。
